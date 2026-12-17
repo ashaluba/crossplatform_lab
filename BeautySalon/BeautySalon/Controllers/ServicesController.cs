@@ -8,7 +8,6 @@ namespace BeautySalonApi.Controllers;
 
 [ApiController]
 [Route("api/services")]
-[Authorize]
 public class ServicesController(ServiceService service) : ControllerBase
 {
     [HttpGet]

@@ -1,0 +1,30 @@
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th *ngFor="let c of config.columns">
+                    <button (click)="sortChanged.emit(c.key)">{{c.label}} <span>{{sortKey===c.key?(direction===1?'↑':'↓'):'↕'}}</span></button>
+                </th>
+                <th *ngIf="!config.report && canEdit">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of rows">
+                <td *ngFor="let c of config.columns">
+                    <span
+                        [class.badge]="c.kind==='status'"
+                        [class.completed]="c.kind==='status'&&row[c.key]==='Completed'"
+                        [class.cancelled]="c.kind==='status'&&row[c.key]==='Cancelled'"
+                    >{{format(row,c)}}</span>
+                </td>
+                <td *ngIf="!config.report && canEdit">
+                    <div class="actions">
+                        <button class="ghost" (click)="detail.emit(row)" [disabled]="busy">Открыть</button>
+                        <button *ngIf="canEdit" class="ghost" (click)="edit.emit(row)" [disabled]="busy">Изменить</button>
+                        <button *ngIf="canEdit" class="danger-link" (click)="deleted.emit(row)" [disabled]="busy">Удалить</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

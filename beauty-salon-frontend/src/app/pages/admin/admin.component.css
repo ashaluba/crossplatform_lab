@@ -1,0 +1,12 @@
+.form-panel .alert, .form-panel .success {
+    margin: 12px 0;
+}
+
+.form-panel {
+    max-width: 720px;
+    padding: 30px;
+}
+
+.form-panel p {
+    margin-bottom: 20px;
+}

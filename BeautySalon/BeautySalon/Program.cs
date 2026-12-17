@@ -59,7 +59,7 @@ using (var scope = app.Services.CreateScope())
     db.Database.Migrate();
 
     const string adminEmail = "admin@beautysalon.ru";
-    const string adminPassword = "Admin123!";
+    const string adminPassword = "admin";
 
     if (!db.Users.Any(u => u.Email == adminEmail))
     {

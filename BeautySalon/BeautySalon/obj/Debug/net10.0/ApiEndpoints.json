@@ -416,26 +416,6 @@
   },
   {
     "ContainingType": "BeautySalonApi.Controllers.ReportsController",
-    "Method": "EmployeesByService",
-    "RelativePath": "api/reports/employees-by-service",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.List\u00601[[BeautySalonApi.Contracts.EmployeesByServiceResponse, BeautySalon, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "BeautySalonApi.Controllers.ReportsController",
     "Method": "ServicesSummary",
     "RelativePath": "api/reports/services-summary",
     "HttpMethod": "GET",

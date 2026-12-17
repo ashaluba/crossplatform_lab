@@ -1,0 +1,37 @@
+.form-grid {
+    display: grid;
+    grid-template-columns: var(--form-columns, repeat(2, minmax(0, 1fr)));
+    gap: var(--form-gap, 16px);
+    margin-bottom: 20px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #704d3f;
+    font-weight: 600;
+}
+
+.form-grid .full {
+    grid-column: 1/-1;
+}
+
+.required, .error-text {
+    color: #a34a3c;
+}
+
+.error-text {
+    font-weight: 400;
+}
+
+.form-grid input.ng-invalid.ng-touched, .form-grid select.ng-invalid.ng-touched {
+    border-color: #a34a3c;
+}
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

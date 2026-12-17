@@ -1,0 +1,14 @@
+<section class="auth-layout">
+    <div class="auth-panel">
+        <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+        <h1>{{register?'Регистрация':'Вход в систему'}}</h1>
+        <p class="muted">{{register?'Создайте аккаунт клиента.':'Введите email и пароль вашего аккаунта.'}}</p>
+        <form #form="ngForm" (ngSubmit)="submit(form)">
+            <app-form-fields [fields]="fields" [model]="model" [disabled]="busy"></app-form-fields>
+            <div class="alert" *ngIf="error" role="alert">{{error}}</div>
+            <button class="primary wide" type="submit" [disabled]="busy || form.invalid">{{busy?'Подождите…':register?'Зарегистрироваться':'Войти'}}</button>
+        </form>
+        <p class="muted">{{register?'Уже есть аккаунт?':'Нет аккаунта?'}} <a [routerLink]="register?'/login':'/register'">{{register?'Войти':'Зарегистрироваться'}}</a></p>
+        <a routerLink="/services">← Открыть каталог услуг</a>
+    </div>
+</section>

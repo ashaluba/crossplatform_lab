@@ -1,0 +1,62 @@
+.auth-panel h1 {
+    margin: 10px 0;
+}
+
+.auth-panel .alert {
+    margin: 12px 0;
+}
+
+.auth-layout {
+    width: min(100%, 500px);
+    margin: 30px auto 42px;
+    background: #fffdf9;
+    border: 1px solid #e2cdb5;
+    border-top: 4px solid #b08348;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px #6b423314;
+}
+
+.auth-panel {
+    padding: 38px clamp(24px, 4vw, 45px);
+}
+
+.auth-panel h1 {
+    font-size: clamp(29px, 3vw, 39px);
+    letter-spacing: -1.1px;
+}
+
+.auth-panel form {
+    margin-top: 26px;
+}
+
+.auth-panel {
+    --form-columns: 1fr;
+    --form-gap: 14px;
+}
+
+.auth-panel .wide {
+    margin-bottom: 20px;
+    min-height: 46px;
+}
+
+.auth-panel p {
+    margin-bottom: 8px;
+}
+
+.auth-panel a {
+    font-weight: 650;
+}
+
+.wide {
+    width: 100%;
+}
+
+@media (max-width: 650px) {
+    .auth-layout {
+        margin: 12px auto;
+    }
+
+    .auth-panel {
+        padding: 27px 22px;
+    }
+}

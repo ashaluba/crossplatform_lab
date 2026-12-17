@@ -7,7 +7,6 @@ namespace BeautySalonApi.Controllers;
 
 [ApiController]
 [Route("api/reports")]
-[Authorize]
 public class ReportsController(ReportService service) : ControllerBase
 {
     [HttpGet("appointments-with-details")]
@@ -16,13 +15,6 @@ public class ReportsController(ReportService service) : ControllerBase
         AppointmentsWithDetails()
     {
         return Ok(await service.GetAppointmentsWithDetails());
-    }
-
-    [HttpGet("employees-by-service")]
-    public async Task<ActionResult<List<EmployeesByServiceResponse>>>
-        EmployeesByService()
-    {
-        return Ok(await service.GetEmployeesByService());
     }
 
     [HttpGet("clients-by-appointments")]

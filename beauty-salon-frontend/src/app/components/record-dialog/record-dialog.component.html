@@ -1,0 +1,32 @@
+<div class="overlay" *ngIf="mode" (click)="closed.emit()">
+    <section
+        class="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialog-title"
+        (click)="$event.stopPropagation()"
+    >
+        <div class="dialog-head">
+            <div>
+                <div class="eyebrow">{{config.title}}</div>
+                <h2 id="dialog-title">{{mode==='create'?'Добавление':mode==='edit'?'Редактирование':'Подробная информация'}}</h2>
+            </div>
+            <button class="ghost" (click)="closed.emit()" [disabled]="busy" aria-label="Закрыть">✕</button>
+        </div>
+        <dl *ngIf="mode==='detail' && selected as row">
+            <ng-container *ngFor="let c of config.columns">
+                <dt>{{c.label}}</dt>
+                <dd>{{format(row,c)}}</dd>
+            </ng-container>
+        </dl>
+        <form *ngIf="mode!=='detail'" #form="ngForm" (ngSubmit)="saved.emit(form)">
+            <app-form-fields [fields]="fields" [model]="model" [lookups]="lookups" [disabled]="busy"></app-form-fields>
+            <p class="muted" *ngIf="config.path==='appointments'">Для создания записи выберите клиента, мастера, услугу и будущее время. Пересечения проверяет сервер.</p>
+            <div class="alert" *ngIf="formError" role="alert">{{formError}}</div>
+            <div class="dialog-actions">
+                <button type="button" class="ghost" (click)="closed.emit()" [disabled]="busy">Отмена</button>
+                <button class="primary" type="submit" [disabled]="form.invalid||busy">{{busy?'Сохранение…':'Сохранить'}}</button>
+            </div>
+        </form>
+    </section>
+</div>

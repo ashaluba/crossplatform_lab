@@ -1,0 +1,16 @@
+<div class="navigation">
+    <nav aria-label="Основное меню">
+        <div class="nav-group">
+            <span class="nav-title">САЛОН</span>
+            <a *ngFor="let r of mainLinks" [routerLink]="'/'+r.path" routerLinkActive="selected"><span>{{r.icon}}</span>{{r.title}}</a>
+        </div>
+        <div class="nav-group" *ngIf="reportLinks.length">
+            <span class="nav-title">ОТЧЁТЫ</span>
+            <a *ngFor="let r of reportLinks" [routerLink]="'/'+r.path" routerLinkActive="selected">{{r.title}}</a>
+        </div>
+        <div class="nav-group" *ngIf="auth.role==='Admin'">
+            <span class="nav-title">ДОСТУП</span>
+            <a routerLink="/admins/new" routerLinkActive="selected">Администраторы</a>
+        </div>
+    </nav>
+</div>

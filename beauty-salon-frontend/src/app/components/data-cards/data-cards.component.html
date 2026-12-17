@@ -1,0 +1,19 @@
+<div class="cards">
+    <article class="data-card" *ngFor="let row of rows">
+        <div class="card-head">
+            <span class="card-icon">{{config.icon}}</span>
+            <h3>{{titleFor(row)}}</h3>
+        </div>
+        <dl>
+            <ng-container *ngFor="let c of config.columns">
+                <dt>{{c.label}}</dt>
+                <dd>{{format(row,c)}}</dd>
+            </ng-container>
+        </dl>
+        <div class="actions" *ngIf="!config.report && canEdit">
+            <button class="ghost" (click)="detail.emit(row)" [disabled]="busy">Открыть</button>
+            <button *ngIf="canEdit" class="ghost" (click)="edit.emit(row)" [disabled]="busy">Изменить</button>
+            <button *ngIf="canEdit" class="danger-link" (click)="deleted.emit(row)" [disabled]="busy">Удалить</button>
+        </div>
+    </article>
+</div>

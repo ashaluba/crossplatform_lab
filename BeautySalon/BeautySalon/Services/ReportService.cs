@@ -22,32 +22,6 @@ public class ReportService(AppDbContext context)
             .ToListAsync();
     }
 
-    public async Task<List<EmployeesByServiceResponse>> GetEmployeesByService()
-    {
-        var appointments = await context.Appointments
-            .AsNoTracking()
-            .Include(a => a.Employee)
-            .Include(a => a.Service)
-            .ToListAsync();
-
-        return appointments
-            .GroupBy(a => new
-            {
-                Employee = a.Employee != null
-                    ? a.Employee.FirstName + " " + a.Employee.LastName
-                    : "Unknown",
-                Service = a.Service != null
-                    ? a.Service.ServiceName
-                    : "Unknown"
-            })
-            .Select(g => new EmployeesByServiceResponse(
-                g.Key.Employee,
-                g.Key.Service,
-                g.Count()))
-            .OrderByDescending(x => x.AppointmentsCount)
-            .ToList();
-    }
-
     public async Task<List<ClientsByAppointmentsResponse>>
     GetClientsByAppointments()
     {

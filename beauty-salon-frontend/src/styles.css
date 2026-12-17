@@ -1,0 +1,263 @@
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #48312e;
+    background: #f8f2eb;
+    font-size: 14px;
+    --accent: #884651;
+    --deep: #713941;
+    --lime: #e5c28d;
+    --light: #f5e8dc;
+    --line: #e6d7c8;
+    --muted: #80665a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+app-root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, a, input, select {
+    outline-offset: 3px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--deep);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -.8px;
+    font-weight: 500;
+}
+
+h2 {
+    font-size: 26px;
+    letter-spacing: -.7px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.7px;
+    color: var(--muted);
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 28px;
+}
+
+.page-heading h1 {
+    margin: 10px 0;
+}
+
+.primary, .ghost, .danger-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 11px 16px;
+    font-weight: 650;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.primary {
+    color: #fff;
+    background: var(--accent);
+}
+
+.primary:hover {
+    text-decoration: none;
+}
+
+.primary:hover {
+    background: #71343e;
+}
+
+.ghost {
+    color: var(--accent);
+    background: white;
+    border-color: #d9c6b7;
+}
+
+.ghost:hover {
+    background: var(--light);
+}
+
+.danger-link {
+    color: #9e3b2e;
+    background: transparent;
+    padding: 9px 5px;
+}
+
+.danger-link:hover {
+    background: #faeae4;
+}
+
+.panel {
+    background: #fffdfb;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #6b423308;
+}
+
+input, select {
+    border: 1px solid #d9c6b7;
+    border-radius: 5px;
+    background: #fff;
+    color: #48312e;
+    min-width: 0;
+    min-height: 41px;
+    padding: 10px 11px;
+}
+
+input:focus, select:focus {
+    border-color: #a16d52;
+    outline: 2px solid #efdbc2;
+}
+
+input::placeholder {
+    color: #9d8273;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    font-size: 12px;
+    padding: 7px 9px;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+dd {
+    margin: 0;
+    text-align: right;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.spinner {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    border: 2px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.alert, .success {
+    margin: 12px 20px;
+    padding: 12px 14px;
+    border: 1px solid #e9c2b9;
+    border-left: 3px solid #a34a3c;
+    background: #fff0eb;
+    color: #923b2e;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    background: #edf4e7;
+    border-color: #c5dabc;
+    border-left-color: #4c7550;
+    color: #365f3b;
+}
+
+app-header, app-menu, app-footer, app-resource-view, app-data-table, app-data-cards, app-auth-form {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .user-info {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+    }
+}

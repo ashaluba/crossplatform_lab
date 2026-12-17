@@ -1,0 +1,78 @@
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">{{config.report?'АНАЛИТИКА':'РАБОЧЕЕ ПРОСТРАНСТВО / САЛОН'}}</div>
+        <h1>{{config.title}}</h1>
+        <p class="muted">{{config.subtitle}}</p>
+    </div>
+    <button *ngIf="canEdit" class="primary" (click)="open('create')" [disabled]="busy">＋ Добавить</button>
+</section>
+<div class="panel">
+    <div class="toolbar">
+        <label class="search">
+            <span>⌕</span>
+            <input aria-label="Поиск" placeholder="Поиск по данным…" [(ngModel)]="search">
+        </label>
+        <label *ngIf="hasStatus" class="filter-label">Статус<select [(ngModel)]="statusFilter"><option value="">Все статусы</option><option *ngFor="let s of statuses" [value]="s.value">{{s.label}}</option></select></label>
+        <label *ngIf="priceKey" class="filter-label">Цена от<input type="number" min="0" [(ngModel)]="minPrice" placeholder="0"></label>
+        <label *ngIf="priceKey" class="filter-label">Цена до<input type="number" min="0" [(ngModel)]="maxPrice" placeholder="Любая"></label>
+        <button class="ghost" (click)="reset()">Сбросить</button>
+        <button class="ghost" (click)="load()" [disabled]="loading||busy" title="Обновить данные">↻ Обновить</button>
+        <div class="switch" aria-label="Вид отображения">
+            <button [class.active]="view==='table'" (click)="view='table'">☷ Таблица</button>
+            <button [class.active]="view==='cards'" (click)="view='cards'">▦ Карточки</button>
+        </div>
+    </div>
+    <div class="sortbar">
+        <label>Сортировка <select [(ngModel)]="sortKey"><option *ngFor="let c of config.columns" [value]="c.key">{{c.label}}</option></select></label>
+        <button class="ghost" (click)="direction=-direction">{{direction===1?'↑ По возрастанию':'↓ По убыванию'}}</button>
+        <div class="inline-counts" aria-live="polite">
+            <span>Всего записей: <strong>{{rows.length}}</strong></span>
+            <span>Найдено по фильтрам: <strong>{{filtered.length}}</strong></span>
+        </div>
+    </div>
+    <div class="alert" *ngIf="error" role="alert">{{error}}</div>
+    <div class="success" *ngIf="message" role="status">{{message}}</div>
+    <div class="empty" *ngIf="loading"><span class="spinner"></span> Загрузка данных…</div>
+    <div class="empty" *ngIf="!loading && !error && !filtered.length">
+        <span class="empty-icon">{{config.icon}}</span>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуйте изменить фильтры{{canEdit?' или добавить новую запись':''}}.</p>
+    </div>
+    <ng-container *ngIf="!loading && filtered.length">
+        <app-data-table
+            *ngIf="view==='table'"
+            [config]="config"
+            [rows]="filtered"
+            [canEdit]="canEdit"
+            [busy]="busy"
+            [sortKey]="sortKey"
+            [direction]="direction"
+            (sortChanged)="sort($event)"
+            (detail)="open('detail',$event)"
+            (edit)="open('edit',$event)"
+            (deleted)="remove($event)"
+        ></app-data-table>
+        <app-data-cards
+            *ngIf="view==='cards'"
+            [config]="config"
+            [rows]="filtered"
+            [canEdit]="canEdit"
+            [busy]="busy"
+            (detail)="open('detail',$event)"
+            (edit)="open('edit',$event)"
+            (deleted)="remove($event)"
+        ></app-data-cards>
+    </ng-container>
+</div>
+<app-record-dialog
+    [config]="config"
+    [mode]="mode"
+    [selected]="selected"
+    [model]="model"
+    [fields]="fields"
+    [lookups]="lookups"
+    [busy]="busy"
+    [formError]="formError"
+    (closed)="close()"
+    (saved)="save($event)"
+></app-record-dialog>

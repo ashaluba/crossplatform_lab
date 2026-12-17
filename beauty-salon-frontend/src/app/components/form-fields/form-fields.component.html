@@ -1,0 +1,49 @@
+<div class="form-grid">
+    <label *ngFor="let f of fields" [class.full]="f.type==='datetime-local'">
+        <span>{{f.label}} <b class="required">*</b></span>
+        <select
+            *ngIf="f.options || f.lookup; else inputField"
+            [name]="f.key"
+            [(ngModel)]="model[f.key]"
+            required
+            #selection="ngModel"
+            [disabled]="disabled"
+        >
+            <option [ngValue]="null" disabled>Выберите значение</option>
+            <option *ngFor="let o of options(f); trackBy: trackOption" [ngValue]="o.value">{{o.label}}</option>
+        </select>
+        <small
+            class="error-text"
+            *ngIf="(f.options || f.lookup) && (model[f.key]===null || model[f.key]===undefined) && !options(f).length"
+        >Нет доступных значений. Сначала добавьте данные в соответствующий раздел.</small>
+        <ng-template #inputField>
+            <input
+                *ngIf="f.type==='number'; else textField"
+                type="number"
+                [name]="f.key"
+                [(ngModel)]="model[f.key]"
+                required
+                [min]="f.min ?? null"
+                [max]="f.max ?? null"
+                [attr.step]="f.step || '1'"
+                #numberControl="ngModel"
+                [disabled]="disabled"
+            >
+            <ng-template #textField>
+                <input
+                    [type]="f.type || 'text'"
+                    [name]="f.key"
+                    [(ngModel)]="model[f.key]"
+                    required
+                    [maxlength]="f.maxLength ?? null"
+                    [minlength]="f.minLength ?? null"
+                    [email]="f.type==='email'"
+                    #control="ngModel"
+                    [disabled]="disabled"
+                    [attr.autocomplete]="f.type==='password'?'new-password':null"
+                >
+                <small class="error-text" *ngIf="control.invalid && (control.touched || control.dirty)">{{control.errors?.['required']?'Обязательное поле':control.errors?.['email']?'Введите корректный email':control.errors?.['minlength']?'Минимум '+f.minLength+' символов':'Проверьте значение поля'}}</small>
+            </ng-template>
+        </ng-template>
+    </label>
+</div>

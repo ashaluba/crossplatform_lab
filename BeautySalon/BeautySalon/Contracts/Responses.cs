@@ -40,11 +40,6 @@ public record AppointmentsWithDetailsResponse(
     string Service,
     decimal Price);
 
-public record EmployeesByServiceResponse(
-    string Employee,
-    string Service,
-    int AppointmentsCount);
-
 public record ClientsByAppointmentsResponse(
     string Client,
     int AppointmentsCount);

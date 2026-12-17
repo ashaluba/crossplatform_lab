@@ -1,0 +1,16 @@
+<section class="page-heading">
+    <div>
+        <div class="eyebrow">НАСТРОЙКИ ДОСТУПА</div>
+        <h1>Новый администратор</h1>
+        <p class="muted">Создание аккаунта с ролью Admin</p>
+    </div>
+</section>
+<div class="panel form-panel">
+    <form #form="ngForm" (ngSubmit)="submit(form)">
+        <app-form-fields [fields]="fields" [model]="model" [disabled]="busy"></app-form-fields>
+        <p class="muted">Пароль должен содержать не менее 8 символов.</p>
+        <div class="alert" *ngIf="error">{{error}}</div>
+        <div class="success" *ngIf="message">{{message}}</div>
+        <button class="primary" [disabled]="form.invalid||busy">{{busy?'Сохранение…':'Создать администратора'}}</button>
+    </form>
+</div>

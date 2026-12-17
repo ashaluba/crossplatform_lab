@@ -222,7 +222,7 @@ public class AppointmentService(AppDbContext context)
     {
         var endDateTime = dateTime.AddMinutes(duration);
 
-        if (endDateTime > DateTime.UtcNow)
+        if (endDateTime > DateTime.Now)
         {
             throw new ValidationException(
                 "An appointment cannot be completed before its end time.");

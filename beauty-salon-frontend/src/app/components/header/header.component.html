@@ -1,0 +1,22 @@
+<header class="topbar">
+    <div class="top-inner">
+        <a class="brand" routerLink="/services">
+            <img src="assets/leo-logo.svg" width="64" height="64" alt="Логотип Leo — золотой леопард">
+            <span>
+                <b>Leo</b>
+                <small>САЛОН КРАСОТЫ</small>
+            </span>
+        </a>
+        <div class="account" *ngIf="auth.session() as s; else guest">
+            <span class="avatar">{{s.user.firstName.slice(0,1)}}{{s.user.lastName.slice(0,1)}}</span>
+            <span class="user-info">
+                <b>{{s.user.firstName}} {{s.user.lastName}}</b>
+                <small>{{roleLabels[s.user.role]}}</small>
+            </span>
+            <button class="ghost" (click)="auth.logout()">Выйти</button>
+        </div>
+        <ng-template #guest>
+            <a class="primary" routerLink="/login">Войти в кабинет ↗</a>
+        </ng-template>
+    </div>
+</header>

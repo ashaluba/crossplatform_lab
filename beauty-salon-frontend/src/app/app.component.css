@@ -1,0 +1,17 @@
+.layout {
+    flex: 1;
+    width: 100%;
+    max-width: 1540px;
+    margin: auto;
+}
+
+main {
+    padding: 38px clamp(18px, 4vw, 58px) 48px;
+    min-width: 0;
+}
+
+@media (max-width: 650px) {
+    main {
+        padding: 25px 14px;
+    }
+}
